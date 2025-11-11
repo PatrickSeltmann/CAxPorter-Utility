@@ -8,7 +8,7 @@ A PowerShell-based toolkit to manage Microsoft Entra Conditional Access (CA) pol
 
 > Built for IT admins, consultants, and engineers to support consistent, portable, and repeatable Conditional Access policy management workflows.
 
-You can find more detailed information on my blog: www.ctrlaltshiftenter.cloud
+You can find more detailed information on my blog: www.ctrlshiftenter.cloud
 
 ---
 
