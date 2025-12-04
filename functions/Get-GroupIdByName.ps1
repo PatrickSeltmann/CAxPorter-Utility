@@ -2,10 +2,10 @@ function Get-GroupIdByName {
     param (
         [string]$GroupName,
         [ValidateSet("v1.0", "beta")]
-        [string]$ApiVersion = "v1.0"
+        [string]$ApiVersion = "v1.0",
+        [bool]$CreateIfNotFound = $false
     )
 
-    # 1. Gruppe anhand des DisplayNames suchen
     $filter = "displayName eq '$GroupName'"
     $escapedFilter = [uri]::EscapeDataString($filter)
     $uri = "https://graph.microsoft.com/$ApiVersion/groups?`$filter=$escapedFilter"
@@ -19,12 +19,18 @@ function Get-GroupIdByName {
         Write-Warning "Fehler beim Abfragen der Gruppe '$GroupName': $_"
     }
 
-    # 2. Gruppe erstellen, wenn sie nicht gefunden wurde
+    if (-not $CreateIfNotFound) {
+        Write-Warning "Gruppe '$GroupName' wurde nicht gefunden und wird nicht erstellt (CreateIfNotFound=$false)."
+        return $null
+    }
+
+    # Gruppe erstellen
+    # mailNickname darf keine Leerzeichen enthalten und max. 64 Zeichen lang sein
     $newGroupBody = @{
         displayName     = $GroupName
         mailEnabled     = $false
         securityEnabled = $true
-        mailNickname    = ($GroupName -replace '\s', '')
+        mailNickname    = if ($GroupName.Length -gt 64) {($GroupName -replace '\s', '').Substring(0,64)} else { $GroupName -replace '\s', '' }
         groupTypes      = @()
     }
 
@@ -36,6 +42,7 @@ function Get-GroupIdByName {
             -ContentType "application/json" `
             -OutputType PSObject
 
+        Write-Host "Gruppe '$GroupName' wurde erstellt mit ID: $($newGroup.id)" -ForegroundColor Green
         return $newGroup.id
     } catch {
         Write-Warning "Fehler beim Erstellen der Gruppe '$GroupName': $_"
