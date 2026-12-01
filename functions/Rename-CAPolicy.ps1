@@ -10,7 +10,7 @@ function Rename-CAPolicy {
     $newName = [regex]::Replace($originalName, $SearchPattern, $Replacement)
 
     if ($originalName -ne $newName) {
-        if (-not $gui) { Write-Host "Renaming '$originalName' to '$newName'" }
+        if (-not $GUI) { Write-Host "Renaming '$originalName' to '$newName'" }
         if (-not $DryRun) {
             $patchBody = @{ displayName = $newName } | ConvertTo-Json -Depth 3
             Invoke-MgGraphRequest -Method PATCH `

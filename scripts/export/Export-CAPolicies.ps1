@@ -300,7 +300,7 @@ process {
             Write-Output "Exporting Conditional Access policies with CLI..."
 
             # Get all Conditional Access Policies
-            $ConditionalAccessPolicies = (Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value | ConvertTo-Json -Depth 10
+            $ConditionalAccessPolicies = (Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value
 
             # Apply search patterns
             if ($PSBoundParameters.ContainsKey('CAPolicyPrefix')) {
@@ -309,32 +309,19 @@ process {
             elseif ($PSBoundParameters.ContainsKey('CAPolicyPattern')) {
                 $ConditionalAccessPolicies = $ConditionalAccessPolicies | Where-Object { $_.DisplayName -match $CAPolicyPattern }
             }
-            else {
-                $ConditionalAccessPolicies = $ConditionalAccessPolicies
-            }
-
-            #Process Policies
-            $Result = foreach ($Policy in $ConditionalAccessPolicies) {
-                Resolve-CAPolicyReferences -Policy $Policy
-            }
-
-            # SStore policy information in JSON file
-            foreach ($Policy in $Result) {
-                # Enrich the policy JSON with display names and resolve references
+            # Process policies: resolve references, then serialize to JSON for output
+            foreach ($Policy in $ConditionalAccessPolicies) {
                 $ProcessedPolicies = Resolve-CAPolicyReferences -Policy $Policy
                 $PolicyName = $ProcessedPolicies.DisplayName -replace '[\\/:*?"<>|\[\]]', '-'
                 $json = $ProcessedPolicies | ConvertTo-Json -Depth 10
                 $json | Out-File "$OutputDir\$PolicyName.json" -Encoding utf8
-                            
+
                 Write-Host "Export of the Conditional Access Policy: $($Policy.DisplayName)" -ForegroundColor Green
 
                 # When markdown documentation with OpenAI API is specified
                 if ($OpenAIKey) {
-                    
-                    # Call OpenAI API to generate Markdown documentation from the JSON
-                    $md = Request-OpenAIMarkdown -PolicyName $PolicyName -CAPolicyJSON $json -Key $ApiKey
+                    $md = Request-OpenAIMarkdown -PolicyName $PolicyName -CAPolicyJSON $json -Key $OpenAIKey
                     if ($md) { $md | Out-File "$OutputDir\$PolicyName.md" -Encoding utf8 }
-                    
                 }
                 Start-Sleep -Milliseconds 1500
             }

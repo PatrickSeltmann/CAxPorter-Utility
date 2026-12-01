@@ -54,10 +54,6 @@ begin {
     if (-not $GUI -and -not (Test-Path $OutputDir)) {
         New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
     }
-    
-    if (-not $GUI -and -not (Test-Path $OutputDir)) {
-        New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
-    }
 
     # Load all referenced helper functions
     . ".\.\functions\Resolve-CAPolicyReferences.ps1"
@@ -232,8 +228,9 @@ process {
         $form.ShowDialog() | Out-Null
     }
     else {
+        $ConditionalAccessPolicies = (Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value
         foreach ($Policy in $ConditionalAccessPolicies) {
-            $PolicyName = $ProcessedPolicies.DisplayName -replace '[\\/:*?"<>|\[\]]', '-'
+            $PolicyName = $Policy.DisplayName -replace '[\\/:*?"<>|\[\]]', '-'
             $Processed = Resolve-CAPolicyReferences -Policy $Policy
             $json = $Processed | ConvertTo-Json -Depth 10 -Compress
             $md = Request-OpenAIMarkdown -PolicyName $PolicyName -CAPolicyJSON $json -Key $OpenAIKey

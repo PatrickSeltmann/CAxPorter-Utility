@@ -211,7 +211,7 @@ process {
 }
 
 end {
-    If (-not $Gui) {
+    if (-not $GUI) {
         Disconnect-MgGraph
         Write-Host "Disconnected from Microsoft Graph." -ForegroundColor Cyan
     }

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CAxPorter Utility" Height="600" Width="900" Background="White">
+  <Grid>
+    <!-- Define rows: Toolbar, Content, Footer -->
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" /> <!-- Toolbar -->
+      <RowDefinition Height="*" />    <!-- Main Content -->
+      <RowDefinition Height="Auto" /> <!-- Footer -->
+    </Grid.RowDefinitions>
+    <!-- Define columns: Navigation, Main Area -->
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="200" /> <!-- Navigation Pane -->
+      <ColumnDefinition Width="*" />   <!-- Main Area -->
+    </Grid.ColumnDefinitions>
+
+    <!-- Toolbar -->
+    <DockPanel Grid.Row="0" Grid.ColumnSpan="2" Background="#F0F0F0">
+      <Button x:Name="SignInButton" Content="Sign In" Width="80" Margin="0,0,5,0" />
+      <Button x:Name="SignOutButton" Content="Sign Out" Width="80" Margin="0,0,5,0" Visibility="Collapsed" />
+      <Button x:Name="HelpButton" Content="?" Width="30" HorizontalAlignment="Right" />
+    </DockPanel>
+
+    <!-- Navigation Pane -->
+    <StackPanel Grid.Row="1" Grid.Column="0" Background="#E6F0FA">
+      <Button x:Name="NavImport" Height="40" Margin="5" HorizontalContentAlignment="Left">
+        <StackPanel Orientation="Horizontal">
+          <Image Source="images/ImportCA.png" Width="24" Height="24" />
+          <TextBlock Text="Import" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button x:Name="NavExport" Height="40" Margin="5" HorizontalContentAlignment="Left">
+        <StackPanel Orientation="Horizontal">
+          <Image Source="images/ExportCA.png" Width="24" Height="24" />
+          <TextBlock Text="Export" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button x:Name="NavRename" Height="40" Margin="5" HorizontalContentAlignment="Left">
+        <StackPanel Orientation="Horizontal">
+          <Image Source="images/RenameCA.png" Width="24" Height="24" />
+          <TextBlock Text="Rename" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button x:Name="NavDelete" Height="40" Margin="5" HorizontalContentAlignment="Left">
+        <StackPanel Orientation="Horizontal">
+          <Image Source="images/DeleteCA.png" Width="24" Height="24" />
+          <TextBlock Text="Delete" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button x:Name="NavDocument" Height="40" Margin="5" HorizontalContentAlignment="Left">
+        <StackPanel Orientation="Horizontal">
+          <Image Source="images/DocumentViaOpenAI.png" Width="24" Height="24" />
+          <TextBlock Text="Document" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button x:Name="NavSettings" Height="40" Margin="5" HorizontalContentAlignment="Left">
+        <StackPanel Orientation="Horizontal">
+          <Image Source="images/main.png" Width="24" Height="24" />
+          <TextBlock Text="Settings" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+    </StackPanel>
+
+    <!-- Main Content Area -->
+    <Grid Grid.Row="1" Grid.Column="1" x:Name="MainContent" Background="White">
+      <!-- Import Panel -->
+      <Grid x:Name="ImportPanel" Visibility="Collapsed">
+        <StackPanel>
+          <TextBlock Text="Import Conditional Access Policies" FontWeight="Bold" FontSize="14" />
+          <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBox x:Name="ImportFilePath" Width="300" />
+            <Button x:Name="ImportBrowseButton" Content="Browse..." Margin="5,0,0,0" />
+          </StackPanel>
+          <CheckBox x:Name="ImportOverwrite" Content="Overwrite existing policies" Margin="0,5,0,0" />
+          <Button x:Name="ImportExecuteButton" Content="Import" Width="100" Margin="0,10,0,0" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Export Panel -->
+      <Grid x:Name="ExportPanel" Visibility="Collapsed">
+        <StackPanel>
+          <TextBlock Text="Export Conditional Access Policies" FontWeight="Bold" FontSize="14" />
+          <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBox x:Name="ExportFolderPath" Width="300" />
+            <Button x:Name="ExportBrowseButton" Content="Browse..." Margin="5,0,0,0" />
+          </StackPanel>
+          <Button x:Name="ExportExecuteButton" Content="Export" Width="100" Margin="0,10,0,0" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Rename Panel -->
+      <Grid x:Name="RenamePanel" Visibility="Collapsed">
+        <StackPanel>
+          <TextBlock Text="Rename Conditional Access Policy" FontWeight="Bold" FontSize="14" />
+          <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBox x:Name="RenamePolicyId" Width="200" ></TextBox>
+            <TextBox x:Name="RenameNewName" Width="200" Margin="5,0,0,0" ></TextBox>
+          </StackPanel>
+          <Button x:Name="RenameExecuteButton" Content="Rename" Width="100" Margin="0,10,0,0" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Delete Panel -->
+      <Grid x:Name="DeletePanel" Visibility="Collapsed">
+        <StackPanel>
+          <TextBlock Text="Delete Conditional Access Policies" FontWeight="Bold" FontSize="14" />
+          <TextBox x:Name="DeletePolicyIds" Width="400" Margin="0,10,0,0" ></TextBox>
+          <Button x:Name="DeleteExecuteButton" Content="Delete" Width="100" Margin="0,10,0,0" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Document Panel -->
+      <Grid x:Name="DocumentPanel" Visibility="Collapsed">
+        <StackPanel>
+          <TextBlock Text="Generate Documentation via OpenAI" FontWeight="Bold" FontSize="14" />
+          <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBox x:Name="DocumentPolicyIds" Width="300" />
+            <Button x:Name="DocumentExecuteButton" Content="Generate" Width="100" Margin="5,0,0,0" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Grid>
+
+    <!-- Footer -->
+    <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Stretch" Padding="5" Background="#F0F0F0">
+      <ProgressBar x:Name="ProgressBar" Width="200" Height="20" IsIndeterminate="False" />
+      <TextBlock x:Name="StatusText" Text="Ready" Margin="10,0,0,0" VerticalAlignment="Center" />
+      <Button x:Name="CancelButton" Content="Cancel" Width="80" Margin="0,0,0,0" IsEnabled="False" />
+    </StackPanel>
+  </Grid>
+</Window>

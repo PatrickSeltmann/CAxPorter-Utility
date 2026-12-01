@@ -4,7 +4,7 @@ function Remove-CAPolicyById {
         [string]$PolicyId
     )
     try {
-        Invoke-MgGraphRequest -Method DELETE -Uri "https://graph.microsoft.com/beta/identity/conditionalAccess/policies/$($policy.Id)" -ErrorAction Stop
+        Invoke-MgGraphRequest -Method DELETE -Uri "https://graph.microsoft.com/beta/identity/conditionalAccess/policies/$($PolicyId)" -ErrorAction Stop
         Start-Sleep -Milliseconds 1500
         If (-not $GUI) {
             Write-Host "Deleted policy: $PolicyId" -ForegroundColor Green
