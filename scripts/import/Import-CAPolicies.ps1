@@ -99,7 +99,11 @@ begin {
 
     # Load graph modules
     $RequiredModules = @(
-        "Microsoft.Graph.Authentication"
+        "Microsoft.Graph.Authentication",
+        "Microsoft.Graph.Users",
+        "Microsoft.Graph.Groups",
+        "Microsoft.Graph.Applications",
+        "Microsoft.Graph.Identity.DirectoryManagement"
     )
 
     foreach ($Module in $RequiredModules) {

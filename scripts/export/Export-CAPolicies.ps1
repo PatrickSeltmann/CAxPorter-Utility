@@ -97,7 +97,11 @@ begin {
 
     # Module prüfen/laden
     $RequiredModules = @(
-        "Microsoft.Graph.Authentication"   
+        "Microsoft.Graph.Authentication",
+        "Microsoft.Graph.Users",
+        "Microsoft.Graph.Groups",
+        "Microsoft.Graph.Applications",
+        "Microsoft.Graph.Identity.DirectoryManagement"
     )
 
     foreach ($Module in $RequiredModules) {
@@ -286,7 +290,7 @@ process {
             $form.Controls.Add($btnExit)
 
             # Get all Conditional Access Policies and sort them.
-            $ConditionalAccessPolicies = (Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value | Sort-Object DisplayName
+            $ConditionalAccessPolicies = @(Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value | Sort-Object DisplayName
             $ConditionalAccessPolicies | ForEach-Object {
                 $null = $checkedListBox.Items.Add($_.DisplayName)
             }
@@ -300,7 +304,7 @@ process {
             Write-Output "Exporting Conditional Access policies with CLI..."
 
             # Get all Conditional Access Policies
-            $ConditionalAccessPolicies = (Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value
+            $ConditionalAccessPolicies = @(Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value
 
             # Apply search patterns
             if ($PSBoundParameters.ContainsKey('CAPolicyPrefix')) {

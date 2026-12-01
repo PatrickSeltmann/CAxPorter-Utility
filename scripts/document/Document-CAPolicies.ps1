@@ -220,7 +220,7 @@ process {
         $exitButton.Add_Click({ $form.Close() })
         $form.Controls.Add($exitButton)
 
-        $ConditionalAccessPolicies = (Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value | Sort-Object DisplayName
+        $ConditionalAccessPolicies = @(Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value | Sort-Object DisplayName
         $ConditionalAccessPolicies | ForEach-Object {
             $null = $checkedListBox.Items.Add($_.DisplayName)
         }
@@ -228,7 +228,7 @@ process {
         $form.ShowDialog() | Out-Null
     }
     else {
-        $ConditionalAccessPolicies = (Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value
+        $ConditionalAccessPolicies = @(Invoke-MgGraphRequest -Method GET -Uri 'https://graph.microsoft.com/beta/identity/conditionalAccess/policies').value
         foreach ($Policy in $ConditionalAccessPolicies) {
             $PolicyName = $Policy.DisplayName -replace '[\\/:*?"<>|\[\]]', '-'
             $Processed = Resolve-CAPolicyReferences -Policy $Policy
